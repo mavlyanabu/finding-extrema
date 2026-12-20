@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extrema quiz</title>
+<meta name="claude:search" content="Online self-check quiz on extrema of a function: ten multiple-choice questions on critical points, the first and second derivative tests, and greatest and smallest values on a closed interval. One question at a time with instant feedback, an explanation after each answer, a final score and a review list. Clean white quiz app with a blue accent and a progress bar, like Quizizz or Kahoot.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111827,#e8eaee);--muted:light-dark(#5b6472,#9aa3b2);--rule:light-dark(#e5e7eb,#262c36);--soft:light-dark(#f4f5f7,#171b22);--accent:light-dark(#1d4ed8,#7aa2ff);--on:light-dark(#ffffff,#0e1116);--good:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#f87171)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding-block:28px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.brand{font-weight:600}
+#count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-bottom:28px}
+#fill{height:100%;width:0;background:var(--accent);transition:width .25s}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.08;letter-spacing:-.03em;margin:0 0 12px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:55ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 24px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.facts b{color:var(--ink)}
+label.f{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type=text]{width:100%;max-width:360px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:11px 12px;margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:inherit;font-size:16px;font-weight:600;padding:10px 20px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topic{font-size:13px;color:var(--accent);font-weight:600;margin:0 0 6px}
+.qt{font-size:21px;font-weight:600;line-height:1.4;margin:0 0 20px}
+.opts{display:grid;gap:10px;margin-bottom:18px}
+.opt{display:flex;gap:12px;align-items:center;min-height:52px;text-align:left;font:inherit;font-size:17px;padding:10px 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt[disabled]{cursor:default}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--muted)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.fb{background:var(--soft);border-radius:10px;padding:14px 16px;margin:0 0 18px}
+.fb b.ok{color:var(--good)}.fb b.no{color:var(--bad)}
+.nav{display:flex;justify-content:flex-end}
+.score{font-size:clamp(56px,14vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:6px 0 6px;font-variant-numeric:tabular-nums}
+.who{color:var(--muted);margin:0 0 22px}
+.rev{list-style:none;padding:0;margin:0 0 26px;border-top:1px solid var(--rule)}
+.rev li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rev .m{flex:none;font-weight:700;width:20px}
+.rev .m.ok{color:var(--good)}.rev .m.no{color:var(--bad)}
+.rev small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+.foot a{color:var(--accent)}
+.katex{font-size:1.05em}
+@media (prefers-reduced-motion:reduce){#fill{transition:none}}
+</style>
+</head><body>
+
+<div class="wrap">
+  <div class="top"><span class="brand">Finding extrema · Quiz</span><span id="count"></span></div>
+  <div class="bar"><div id="fill"></div></div>
+
+  <section id="start">
+    <h1>Check yourself: extrema</h1>
+    <p class="lead">Ten questions on critical points, the derivative tests and the greatest and smallest values of a function. You see the explanation right after each answer.</p>
+    <ul class="facts"><li><b>10</b> questions</li><li>about <b>10</b> minutes</li><li>paper and pen help</li></ul>
+    <label class="f" for="name">Your name (shown on the result screen)</label>
+    <input type="text" id="name" autocomplete="name" placeholder="First name and surname">
+    <div><button class="btn primary" id="go" type="button">Start the quiz</button></div>
+  </section>
+
+  <section id="play" hidden>
+    <p class="topic" id="qtopic"></p>
+    <p class="qt" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" hidden aria-live="polite"></div>
+    <div class="nav"><button class="btn primary" id="next" type="button" hidden>Next question</button></div>
+  </section>
+
+  <section id="end" hidden>
+    <p class="topic">Your result</p>
+    <div class="score" id="score"></div>
+    <p class="who" id="who"></p>
+    <ul class="rev" id="rev"></ul>
+    <div class="row">
+      <button class="btn primary" id="again" type="button">Try again</button>
+      <a class="btn" href="index.html">Back to the e-book</a>
+      <a class="btn" href="https://youtu.be/j_ElEq2ZEoU">Watch the video lesson</a>
+    </div>
+  </section>
+
+  <p class="foot">Part of the mini e-book <a href="index.html">Finding extrema</a>. Prepared by Akshabay Madiyar, Mavlyan Abubakir and Amandykov Alibi. Questions written for this project; every answer was checked with a computer algebra system.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const Q=[
+ {t:"Fermat's theorem",q:String.raw`If $f'(c)=0$, then $f$ must have a local maximum or minimum at $c$.`,o:["True","False"],a:1,
+  w:String.raw`False. For $f(x)=x^3$ we have $f'(0)=0$, but the graph rises on both sides of $0$, so there is no extremum.`},
+ {t:"Critical points",q:String.raw`Find the critical points of $f(x)=x^3-12x$.`,o:[String.raw`$x=\pm2$`,String.raw`$x=\pm4$`,String.raw`$x=0$ and $x=12$`,String.raw`$x=\pm\sqrt{12}$`],a:0,
+  w:String.raw`$f'(x)=3x^2-12=3(x-2)(x+2)$, so $f'(x)=0$ at $x=-2$ and $x=2$.`},
+ {t:"Local extremum",q:String.raw`What is the local maximum value of $f(x)=x^3-12x$?`,o:["$16$","$-16$","$2$","$0$"],a:0,
+  w:String.raw`$f'$ changes from $+$ to $-$ at $x=-2$, so the maximum is there: $f(-2)=-8+24=16$.`},
+ {t:"First derivative test",q:String.raw`The sign of $f'$ changes from $-$ to $+$ at $x=c$. What is $c$?`,o:["A local maximum","A local minimum","Not an extremum","Cannot be decided"],a:1,
+  w:String.raw`Down, then up: the bottom of a valley, so a local minimum.`},
+ {t:"Second derivative test",q:String.raw`$f(x)=2x^3-9x^2+12x$ has a critical point at $x=1$. What kind of point is it?`,o:["A local maximum","A local minimum","Not an extremum","The test gives no answer"],a:0,
+  w:String.raw`$f''(x)=12x-18$, so $f''(1)=-6<0$: a local maximum, with $f(1)=2-9+12=5$.`},
+ {t:"Second derivative test",q:String.raw`$f'(c)=0$ and $f''(c)=0$. What can you say about $c$?`,o:["It is a maximum","It is a minimum","It is not an extremum","The test says nothing; use the first derivative test"],a:3,
+  w:String.raw`When $f''(c)=0$ anything is possible: $x^4$ has a minimum at $0$, $-x^4$ a maximum, $x^3$ neither.`},
+ {t:"Values on a segment",q:String.raw`Find the smallest value of $f(x)=x^3-3x^2$ on $[-1,3]$.`,o:["$-4$","$0$","$-2$","$4$"],a:0,
+  w:String.raw`$f'(x)=3x(x-2)$, critical points $0$ and $2$. Values: $f(-1)=-4$, $f(0)=0$, $f(2)=-4$, $f(3)=0$. The smallest value is $-4$, reached at $x=-1$ and $x=2$.`},
+ {t:"Values on a segment",q:String.raw`Find the greatest value of $f(x)=x+\dfrac{4}{x}$ on $[1,4]$.`,o:["$5$","$4$","$\tfrac{17}{4}$","$8$"],a:0,
+  w:String.raw`$f'(x)=1-\tfrac{4}{x^2}=0$ gives $x=2$ with $f(2)=4$ (the smallest value). At the ends $f(1)=5$ and $f(4)=5$, so the greatest value is $5$, at both endpoints.`},
+ {t:"Counting extrema",q:String.raw`How many extremum points does $f(x)=x^4-4x^3$ have?`,o:["$0$","$1$","$2$","$3$"],a:1,
+  w:String.raw`$f'(x)=4x^2(x-3)$. At $x=0$ the sign does not change ($-$ and $-$), so it is not an extremum. Only $x=3$ is: a minimum, $f(3)=-27$.`},
+ {t:"Real-life problem",q:String.raw`A rectangle has perimeter $20$ cm. What is its greatest possible area?`,o:[String.raw`$25\ \text{cm}^2$`,String.raw`$24\ \text{cm}^2$`,String.raw`$20\ \text{cm}^2$`,String.raw`$100\ \text{cm}^2$`],a:0,
+  w:String.raw`Sides $x$ and $10-x$, so $A(x)=x(10-x)$. $A'(x)=10-2x=0$ gives $x=5$: a $5\times5$ square with area $25\ \text{cm}^2$.`}
+];
+const $=id=>document.getElementById(id);
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})};
+let st={i:0,ans:[],name:""};
+const save=()=>window.claude?.hot?.snapshot?.(()=>st);
+function view(v){for(const s of ["start","play","end"])$(s).hidden=s!==v}
+function progress(){
+  const done=st.ans.length;
+  $("fill").style.width=(done/Q.length*100)+"%";
+  $("count").textContent=st.i<Q.length?"Question "+(st.i+1)+" of "+Q.length:"Finished";
+}
+function ask(){
+  if(st.i>=Q.length)return finish();
+  const it=Q[st.i],picked=st.ans[st.i];
+  view("play");progress();
+  $("qtopic").textContent=it.t;
+  $("qtext").textContent=(st.i+1)+". "+it.q;
+  $("opts").innerHTML=it.o.map((o,k)=>'<button class="opt" type="button" data-k="'+k+'"><span class="k">'+"ABCD"[k]+'</span><span class="ot"></span></button>').join("");
+  [...$("opts").children].forEach((b,k)=>{b.querySelector(".ot").textContent=it.o[k];b.onclick=()=>choose(k)});
+  $("fb").hidden=true;$("next").hidden=true;
+  math($("play"));
+  if(picked!=null)mark(picked);
+}
+function mark(k){
+  const it=Q[st.i],ok=k===it.a;
+  [...$("opts").children].forEach((b,j)=>{b.disabled=true;if(j===it.a)b.classList.add("right");if(j===k&&!ok)b.classList.add("wrong")});
+  $("fb").innerHTML=(ok?'<b class="ok">Correct.</b> ':'<b class="no">Not quite.</b> ')+'<span id="why"></span>';
+  $("why").textContent=it.w;$("fb").hidden=false;math($("fb"));
+  $("next").textContent=st.i===Q.length-1?"See my result":"Next question";
+  $("next").hidden=false;$("next").focus();
+}
+function choose(k){if(st.ans[st.i]!=null)return;st.ans[st.i]=k;progress();mark(k);save()}
+function finish(){
+  view("end");progress();
+  const n=st.ans.filter((a,i)=>a===Q[i].a).length;
+  $("score").textContent=n+" / "+Q.length;
+  $("who").textContent=(st.name?st.name+" · ":"")+(n>=9?"Excellent work.":n>=7?"Good. Review the questions marked below.":n>=5?"Half way there. Reread screens 2–4 of the e-book and try again.":"Go back to the e-book, watch the video lesson and try again.");
+  $("rev").innerHTML=Q.map(()=>'<li><span class="m"></span><span><span class="rq"></span><small></small></span></li>').join("");
+  [...$("rev").children].forEach((li,i)=>{
+    const ok=st.ans[i]===Q[i].a,m=li.querySelector(".m");
+    m.textContent=ok?"✓":"✗";m.className="m "+(ok?"ok":"no");
+    li.querySelector(".rq").textContent=(i+1)+". "+Q[i].q;
+    li.querySelector("small").textContent="Correct answer: "+Q[i].o[Q[i].a]+(ok?"":"  ·  your answer: "+(Q[i].o[st.ans[i]]??"none"));
+  });
+  math($("rev"));save();
+}
+$("go").onclick=()=>{st={i:0,ans:[],name:$("name").value.trim()};save();ask()};
+$("next").onclick=()=>{st.i++;save();ask();window.scrollTo(0,0)};
+$("again").onclick=()=>{st={i:0,ans:[],name:st.name};save();ask();window.scrollTo(0,0)};
+function start(d){
+  if(d&&Array.isArray(d.ans)){st=d;$("name").value=st.name||"";if(st.ans.length||st.i)return ask()}
+  view("start");progress();$("count").textContent="10 questions";
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body></html>

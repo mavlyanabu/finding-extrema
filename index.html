@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finding extrema</title>
+<meta name="claude:search" content="Interactive mini e-book for grade 11 on extrema of a function and the greatest and smallest values on a segment. It opens as a closed book with a teal cover; inside are seven paper pages with a page-turn: a story hook and theory, the method with derivative tests and a four-step routine, three solved examples, a dynamic graph model with a slider and tangent line plus a Desmos model, level A, B and C practice problems with hidden answers, a six-question quiz, and a videos and references page. Extras: a fence slider for Dido's problem, an endless practice generator with instant checking, real-life uses and an English, Kazakh and Russian glossary. Like a small digital textbook or flipbook.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{color-scheme:light;--desk:#e7e4dc;--paper:#fffdf8;--edge1:#dcd7ca;--edge2:#f1ede3;--ink:#1d2b30;--muted:#5d6a6e;--line:#e2ddd0;--teal:#0f5c63;--teal2:#0b3f45;--coral:#d9573b;--soft:#eef5f4;--good:#16803c;--bad:#c2391b;--cov:#0e4a50}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--desk:#121618;--paper:#1c2326;--edge1:#0c1012;--edge2:#161c1f;--ink:#e8ecea;--muted:#a3b0b0;--line:#33403f;--teal:#5fc0c4;--teal2:#8fd6d8;--coral:#f08a6c;--soft:#203033;--good:#4cc77a;--bad:#f07a5c;--cov:#0b3a3f}}
+:root[data-theme=dark]{color-scheme:dark;--desk:#121618;--paper:#1c2326;--edge1:#0c1012;--edge2:#161c1f;--ink:#e8ecea;--muted:#a3b0b0;--line:#33403f;--teal:#5fc0c4;--teal2:#8fd6d8;--coral:#f08a6c;--soft:#203033;--good:#4cc77a;--bad:#f07a5c;--cov:#0b3a3f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--desk);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;margin:0 0 .5em;color:var(--ink)}
+h2{font-size:clamp(30px,4.6vw,44px)}
+h3{font-size:21px;margin-top:1.3em}
+p{margin:0 0 .9em}
+a{color:var(--teal)}
+b{font-weight:600}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,16px,env(safe-area-inset-right,0px)) 40px max(4vw,16px,env(safe-area-inset-left,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;font-size:14px;color:var(--muted)}
+.top b{color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:17px}
+.btn{font:600 15px/1 Inter,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer;text-decoration:none}
+.btn.main{background:var(--teal);color:var(--paper)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.pg:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+/* cover */
+#cover{display:grid;place-items:center;min-height:calc(100vh - 80px);padding:20px 0}
+.book{position:relative;width:min(420px,100%);aspect-ratio:3/4.1;background:linear-gradient(160deg,var(--cov),#06292d);border-radius:6px 18px 18px 6px;box-shadow:inset 14px 0 0 rgba(0,0,0,.22),inset 16px 0 0 rgba(255,255,255,.08),6px 6px 0 var(--edge1),11px 11px 0 var(--edge2),0 30px 60px rgba(10,30,30,.35);color:#f4efe2;padding:clamp(26px,7%,40px) clamp(24px,8%,44px) 26px clamp(34px,11%,56px);display:flex;flex-direction:column}
+.book small{font-size:13px;opacity:.8}
+.book h1{color:#fff7e8;font-size:clamp(38px,9vw,54px);margin:.3em 0 .2em}
+.book .sub{font-size:16px;opacity:.9;max-width:26ch}
+.book svg{width:100%;height:auto;margin:auto 0 10px}
+.book .by{font-size:13px;opacity:.85;line-height:1.45}
+.open{margin-top:26px;text-align:center}
+.open p{color:var(--muted);font-size:14px;margin:10px 0 0}
+.toc{list-style:none;padding:0;margin:18px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:14px;border:1px solid var(--line)}
+.toc a:hover{border-color:var(--teal)}
+.pg.seen:not([aria-current]){border-color:var(--teal)}
+.dido input{width:100%;accent-color:var(--coral);min-height:30px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--coral);border-radius:6px;transition:width .15s}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:700}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.apps div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.apps b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:17px;margin:0 0 4px;color:var(--teal2)}
+.gen{border:2px dashed var(--teal);border-radius:16px;padding:18px 20px;margin-top:22px}
+.gen h3{margin-top:0}
+.gen .in2{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+.gen label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.gen input{font:inherit;font-size:16px;width:120px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+#gfb{font-weight:600;min-height:24px}
+.gl td:first-child{font-weight:600}
+.embed{margin:18px 0 0}.embed iframe{display:block;width:100%;height:460px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* pages */
+.page{background:var(--paper);border-radius:4px 16px 16px 4px;box-shadow:3px 4px 0 var(--edge1),7px 8px 0 var(--edge2),0 18px 44px rgba(20,40,40,.16);padding:clamp(22px,5vw,56px) clamp(18px,5vw,60px);transform-origin:left center}
+.page.turn{animation:turn .45s ease-out}
+@keyframes turn{from{transform:perspective(1400px) rotateY(-8deg);opacity:.35}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.page.turn{animation:none}}
+.eyebrow{font-size:14px;color:var(--coral);font-weight:600;margin:0 0 6px}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--soft);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.panel>b:first-child{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;margin:0 0 6px;color:var(--teal2)}
+.note{border-left:4px solid var(--coral);padding:4px 0 4px 16px;margin:0 0 16px}
+.story{font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.6}
+.fig{width:100%;height:auto;display:block}
+.cap{font-size:14px;color:var(--muted)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+ol.steps li{counter-increment:s;background:var(--soft);border-radius:12px;padding:16px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:var(--paper);font-weight:600;margin:0 0 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tabs button[aria-selected=true]{background:var(--teal);color:var(--paper)}
+.ex{border-top:1px solid var(--line);padding:22px 0 6px}
+.ex:first-of-type{border-top:0;padding-top:6px}
+details{margin:6px 0 10px}
+summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:44px;display:flex;align-items:center;list-style:none}
+summary::before{content:"▸";margin-right:8px;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+summary::-webkit-details-marker{display:none}
+.sol{background:var(--soft);border-radius:12px;padding:14px 18px;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.lvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.lv{border:1px solid var(--line);border-radius:14px;padding:18px}
+.lv h3{margin-top:0}
+.lv .pill{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;margin:0 0 8px;background:var(--soft);color:var(--teal2)}
+.lv ol{padding-left:20px;margin:0}
+.lv li{margin:0 0 12px}
+/* model */
+.plot{display:block;width:100%;height:340px;border:1px solid var(--line);border-radius:10px;background:var(--paper);margin:0 0 8px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin:0 0 12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.ctl label.f{flex:1 1 260px}
+.ctl select,.ctl input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+.ctl input[type=number]{width:96px}
+.ctl .chk{flex-direction:row;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-height:44px}
+#xs{width:100%;accent-color:var(--teal);margin:4px 0 10px;min-height:30px}
+#readout{font-variant-numeric:tabular-nums;font-weight:600}
+#hint{color:var(--muted);font-size:15px}
+.snap{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#err{color:var(--bad);font-size:14px;min-height:20px;margin:0 0 4px}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:0 0 12px}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:13px;color:var(--muted);font-weight:600}
+.g{color:var(--good);font-weight:600}.r{color:var(--bad);font-weight:600}
+#result{font-weight:600}
+ol.dz{padding-left:22px;margin:0 0 14px}
+ol.dz li{margin:0 0 8px}
+ol.dz code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:6px;padding:2px 7px;overflow-wrap:anywhere}
+ol.dz li>span{color:var(--muted);font-size:14px;display:block}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.q legend{font-weight:600;padding:0 6px;font-size:16px}
+.q fieldset{border:0;padding:0;margin:0}
+.q label{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 10px;border-radius:8px;cursor:pointer}
+.q label:hover{background:var(--soft)}
+.q input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.fb{font-size:15px;margin:8px 0 0}
+#score{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:700;margin:8px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 14px}
+/* videos */
+.vids{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin:0 0 24px}
+@media (max-width:760px){.vids{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vids .v:first-child{grid-column:1/-1}}
+@media (max-width:440px){.vids{grid-template-columns:minmax(0,1fr)}}
+.v{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{display:grid;place-items:center;background:linear-gradient(150deg,var(--cov),#06292d);aspect-ratio:16/9;color:#fff7e8;position:relative}
+.v.short .thumb{aspect-ratio:9/12}
+.thumb svg{position:absolute;inset:auto 0 0 0;width:100%;height:55%;opacity:.55}
+.play{position:relative;width:58px;height:58px;border-radius:50%;background:var(--coral);display:grid;place-items:center}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.v .in{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.v .in h3{margin:0;font-size:18px}
+.v .in p{font-size:14px;color:var(--muted);margin:0}
+.v .in .btn{margin-top:auto;align-self:start}
+.soon{font-size:14px;color:var(--muted);font-style:italic;margin-top:auto}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.refs ul{padding-left:18px;margin:0;font-size:15px}
+.refs li{margin:0 0 8px}
+.refs a{overflow-wrap:anywhere}
+/* footer navigation */
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.meter{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:1}
+.pg{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.pg[aria-current=page]{background:var(--teal);border-color:var(--teal);color:var(--paper)}
+.pos{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
+@media (max-width:520px){.foot .btn{padding:0 14px}.pg{width:36px;height:36px}.meter{order:3;flex-basis:100%}}
+@media print{body{background:#fff}.foot,.top,.open{display:none}.page{box-shadow:none;break-after:page}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top" id="top" hidden><b>Finding extrema</b><button class="btn" id="tocover" type="button">↶ Cover</button></div>
+
+<!-- COVER -->
+<section id="cover" aria-label="Book cover">
+  <div>
+    <div class="book">
+      <small>Mathematics · Grade 11 · Interactive mini e-book</small>
+      <h1>Finding extrema</h1>
+      <p class="sub">The greatest and smallest values of a function</p>
+      <svg viewBox="0 0 300 150" role="img" aria-label="A curve with a hill top and a valley; the top is marked max and the bottom min">
+        <path d="M10 120 C 50 120, 60 30, 95 30 S 150 128, 200 128 S 260 60, 292 40" fill="none" stroke="#e8b48a" stroke-width="4" stroke-linecap="round"/>
+        <line x1="70" y1="30" x2="120" y2="30" stroke="#fff7e8" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="175" y1="128" x2="225" y2="128" stroke="#fff7e8" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="95" cy="30" r="7" fill="#fff7e8"/><circle cx="200" cy="128" r="7" fill="#fff7e8"/>
+        <text x="95" y="16" fill="#fff7e8" font-size="14" text-anchor="middle" font-family="Georgia,serif">max</text>
+        <text x="200" y="149" fill="#fff7e8" font-size="14" text-anchor="middle" font-family="Georgia,serif">min</text>
+        <circle id="walker" r="5" fill="#d9573b"/>
+      </svg>
+      <p class="by">Akshabay Madiyar · Mavlyan Abubakir · Amandykov Alibi</p>
+    </div>
+    <div class="open">
+      <button class="btn main" id="openbook" type="button">Open the book →</button>
+      <p>7 interactive pages. Jump straight to a page:</p>
+      <ol class="toc" id="toc"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- PAGES -->
+<div id="book" hidden>
+<article class="page" id="page">
+
+<section data-p="theory" aria-labelledby="h1">
+  <p class="eyebrow">Page 1 · A story and the theory</p>
+  <h2 id="h1">A queen, a rope and the biggest piece of land</h2>
+  <div class="two">
+    <div>
+      <p class="story">An old legend says that Queen Dido arrived on the coast of North Africa and asked for land. She was told: “You may have as much land as one ox hide can cover.” Dido cut the hide into very thin strips, tied them into one long rope, and laid it out against the straight sea shore. The shore needed no rope, so all of it went to the other sides. Her question was a real mathematical one: <i>how do you place a rope of fixed length so the area inside is as large as possible?</i></p>
+      <p>Every “as large as possible” or “as small as possible” question is a question about <b>extrema</b>. In this book we learn to answer them with the derivative. On page 3 we solve a version of Dido's problem with a fence and a wall.</p>
+    </div>
+    <div>
+      <div class="dido panel">
+        <svg class="fig" viewBox="0 0 320 210" role="img" aria-label="A fenced field against the sea shore; its shape changes with the slider">
+          <rect x="0" y="180" width="320" height="30" fill="var(--soft)"/>
+          <path d="M0 189 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="var(--teal)" stroke-width="2" opacity=".6"/>
+          <line x1="0" y1="180" x2="320" y2="180" stroke="var(--ink)" stroke-width="3"/>
+          <rect id="dr" fill="var(--coral)" opacity=".15"/>
+          <path id="dp" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linejoin="round"/>
+          <text id="dtop" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="Georgia,serif"></text>
+          <text id="dside" text-anchor="end" font-size="14" fill="var(--ink)" font-family="Georgia,serif"></text>
+          <text x="160" y="206" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Inter,sans-serif">sea shore: no fence needed</text>
+        </svg>
+        <label for="dx" class="cap">Move the slider: side x = <b id="dxv">5</b> m (40 m of fence in total)</label>
+        <input type="range" id="dx" min="0" max="20" step="0.5" value="5">
+        <div class="bar" aria-hidden="true"><i id="dbar"></i></div>
+        <p style="margin:0">Area $A=x(40-2x)=$ <span class="big" id="darea">150</span> m² <span id="dbest" class="g"></span></p>
+      </div>
+      <p class="cap">Try it: find the x that gives the largest area. The calculus proof is on page 3.</p>
+    </div>
+  </div>
+
+  <h3>What is an extremum?</h3>
+  <p>Think of a graph as a mountain road. The top of a hill is a <b>local maximum</b>, the bottom of a valley is a <b>local minimum</b>. Together they are called <b>extrema</b>. If you walk only on part of the road, from $x=a$ to $x=b$, the highest and lowest points you reach are the <b>greatest</b> and <b>smallest values</b> on $[a,b]$.</p>
+  <canvas id="fig-theory" class="plot" role="img" aria-label="Graph of f(x) = x cubed minus 3 x squared minus 9 x plus 5 on the segment from minus 2 to 4, with the greatest value 10 at x = -1 and the smallest value -22 at x = 3"></canvas>
+  <p class="cap">Figure 1. $f(x)=x^3-3x^2-9x+5$ on $[-2,4]$. Circles: endpoints and critical points; green is the greatest value, red is the smallest.</p>
+  <div class="two">
+    <div>
+      <div class="panel"><b>Definitions</b>
+        <p><b>Local maximum</b> at $c$: $f(c)\ge f(x)$ for all $x$ near $c$.<br><b>Local minimum</b> at $c$: $f(c)\le f(x)$ for all $x$ near $c$.</p>
+        <p style="margin:0"><b>Greatest (smallest) value</b> on $[a,b]$: the largest (smallest) number $f$ takes on the whole segment. It can be at a hill top, a valley bottom or an <b>endpoint</b>.</p>
+      </div>
+      <div class="panel"><b>Extreme value theorem</b>
+        <p style="margin:0">If $f$ is continuous on $[a,b]$, then $f$ has a greatest value and a smallest value on $[a,b]$.</p>
+      </div>
+    </div>
+    <div>
+      <div class="panel"><b>Fermat's theorem</b>
+        <p>If $f$ is differentiable at an interior point $c$ and has a local extremum there, then $$f'(c)=0.$$</p>
+        <p style="margin:0">A <b>critical point</b> is a point where $f'(c)=0$ or $f'(c)$ does not exist. Extrema can only hide at critical points and at the endpoints of a segment.</p>
+      </div>
+      <p class="note"><b>Careful:</b> the converse is false. For $f(x)=x^3$, $f'(0)=0$, but the graph keeps rising, so $x=0$ is not an extremum.</p>
+    </div>
+  </div>
+  <h3>Where do we meet extrema?</h3>
+  <div class="apps">
+    <div><b>Sport and physics</b>A ball is thrown up: its height is $h(t)=20t-5t^2$ m. From $h'(t)=20-10t=0$ we get $t=2$ s, so the greatest height is $h(2)=20$ m.</div>
+    <div><b>Packaging</b>Factories choose the size of a box or a can that holds the most for the given material. See problem C2 on page 5.</div>
+    <div><b>Business</b>A shop looks for the price that gives the greatest profit $P(x)$: too cheap earns little, too expensive sells little.</div>
+  </div>
+</section>
+
+<section data-p="method" aria-labelledby="h2">
+  <p class="eyebrow">Page 2 · The method</p>
+  <h2 id="h2">How to find extrema</h2>
+  <p class="lead">A critical point is only a candidate. A test tells us whether it is a top, a valley, or neither.</p>
+  <div class="tabs" role="tablist" aria-label="Derivative tests">
+    <button class="btn" role="tab" id="tab1" aria-selected="true" aria-controls="tp1" type="button">First derivative test</button>
+    <button class="btn" role="tab" id="tab2" aria-selected="false" aria-controls="tp2" type="button">Second derivative test</button>
+  </div>
+  <div class="panel" role="tabpanel" id="tp1" aria-labelledby="tab1">
+    <p>Let $c$ be a critical point. Move along the graph from left to right and watch the sign of $f'$:</p>
+    <ul style="margin:0">
+      <li>$f'$ changes from $+$ to $-$ (uphill, then downhill): <b>local maximum</b>.</li>
+      <li>$f'$ changes from $-$ to $+$ (downhill, then uphill): <b>local minimum</b>.</li>
+      <li>$f'$ keeps the same sign: <b>no extremum</b>.</li>
+    </ul>
+  </div>
+  <div class="panel" role="tabpanel" id="tp2" aria-labelledby="tab2" hidden>
+    <p>Suppose $f'(c)=0$.</p>
+    <ul style="margin:0">
+      <li>$f''(c)<0$ (the graph bends down, like a cap): <b>local maximum</b>.</li>
+      <li>$f''(c)>0$ (the graph bends up, like a cup): <b>local minimum</b>.</li>
+      <li>$f''(c)=0$: the test says nothing; use the first derivative test.</li>
+    </ul>
+  </div>
+
+  <h3>The 4-step routine for the greatest and smallest value on $[a,b]$</h3>
+  <ol class="steps">
+    <li><b>Differentiate.</b> Find $f'(x)$.</li>
+    <li><b>Find critical points.</b> Solve $f'(x)=0$. Keep only the points inside $[a,b]$.</li>
+    <li><b>Compute values.</b> Find $f$ at the kept critical points and at $a$ and $b$.</li>
+    <li><b>Compare.</b> The largest number is the greatest value, the smallest number is the smallest value.</li>
+  </ol>
+  <div class="two">
+    <div class="panel"><b>Three common mistakes</b>
+      <ul style="margin:0">
+        <li>Forgetting the endpoints: on a segment the answer is often at an end.</li>
+        <li>Using a critical point that lies outside $[a,b]$.</li>
+        <li>Thinking that $f'(c)=0$ always means an extremum (remember $x^3$).</li>
+      </ul>
+    </div>
+    <div class="panel"><b>For word problems</b>
+      <p style="margin:0">First write the quantity as a function of one variable, then find its domain from the conditions of the problem. After that, use the same 4 steps.</p>
+    </div>
+  </div>
+</section>
+
+<section data-p="examples" aria-labelledby="h3">
+  <p class="eyebrow">Page 3 · Worked examples</p>
+  <h2 id="h3">Three solved examples</h2>
+  <p class="lead">Try each problem first. Then open the solution and compare.</p>
+
+  <div class="ex">
+    <h3>Example 1. Greatest and smallest value on a segment</h3>
+    <p>Find the greatest and smallest values of $f(x)=x^3-3x^2-9x+5$ on $[-2,4]$.</p>
+    <details><summary>Show the solution</summary><div class="sol">
+      <p><b>Step 1.</b> $$f'(x)=3x^2-6x-9=3(x^2-2x-3)=3(x-3)(x+1)$$</p>
+      <p><b>Step 2.</b> $f'(x)=0$ gives $x=-1$ and $x=3$. Both lie in $[-2,4]$.</p>
+      <p><b>Step 3.</b></p>
+      $$\begin{aligned}f(-2)&=-8-12+18+5=3\\ f(-1)&=-1-3+9+5=10\\ f(3)&=27-27-27+5=-22\\ f(4)&=64-48-36+5=-15\end{aligned}$$
+      <p><b>Step 4.</b> Compare $3,\ 10,\ -22,\ -15$.</p>
+      <p style="margin:0"><b>Answer:</b> greatest value $10$ at $x=-1$; smallest value $-22$ at $x=3$. Check: $f'>0$ on $(-2,-1)$, $f'<0$ on $(-1,3)$, $f'>0$ on $(3,4)$, so the graph rises, falls, then rises.</p>
+    </div></details>
+  </div>
+
+  <div class="ex">
+    <h3>Example 2. Local extrema with the second derivative</h3>
+    <p>Find the local extrema of $f(x)=x^3-3x$.</p>
+    <details><summary>Show the solution</summary><div class="sol">
+      <p>$$f'(x)=3x^2-3=3(x-1)(x+1)$$ so the critical points are $x=-1$ and $x=1$. Next, $f''(x)=6x$.</p>
+      $$\begin{aligned}f''(-1)&=-6<0\ \Rightarrow\ \text{local maximum},\quad f(-1)=-1+3=2\\ f''(1)&=6>0\ \Rightarrow\ \text{local minimum},\quad f(1)=1-3=-2\end{aligned}$$
+      <p style="margin:0"><b>Answer:</b> local maximum $2$ at $x=-1$; local minimum $-2$ at $x=1$.</p>
+    </div></details>
+  </div>
+
+  <div class="ex">
+    <h3>Example 3. Dido's problem with a fence</h3>
+    <p>A farmer has $40$ m of fence and builds a rectangular pen against a long straight wall, so fence is needed on three sides only. Which dimensions give the greatest area?</p>
+    <details><summary>Show the solution</summary><div class="sol">
+      <p><b>Function.</b> Let $x$ be each side that touches the wall. The side parallel to the wall is $40-2x$, so $$A(x)=x(40-2x)=40x-2x^2,\qquad x\in[0,20].$$</p>
+      <p><b>Critical point.</b> $A'(x)=40-4x=0$ gives $x=10$, inside $[0,20]$.</p>
+      <p><b>Values.</b> $A(0)=0$, $A(10)=10\cdot20=200$, $A(20)=0$.</p>
+      <p style="margin:0"><b>Answer:</b> the greatest area is $200\ \text{m}^2$, with sides $10$ m, $20$ m, $10$ m. The side along the wall is twice as long as each other side.</p>
+    </div></details>
+  </div>
+</section>
+
+<section data-p="model" aria-labelledby="h4">
+  <p class="eyebrow">Page 4 · Interactive model</p>
+  <h2 id="h4">Explore the graph</h2>
+  <p>Drag the slider to move the point. The black tangent line shows the sign of $f'$: it tilts up where $f$ rises, down where $f$ falls, and is flat at a critical point. Change $a$ and $b$ to change the segment.</p>
+  <div class="ctl">
+    <label class="f">Function <select id="fsel"></select></label>
+    <label>a <input type="number" id="ia" step="0.5"></label>
+    <label>b <input type="number" id="ib" step="0.5"></label>
+    <label class="chk"><input type="checkbox" id="cshow"> Show candidates</label>
+    <button class="btn main" id="breveal" type="button">Reveal greatest and smallest</button>
+  </div>
+  <p id="err" role="alert"></p>
+  <canvas id="fig-model" class="plot" role="img" aria-label="Interactive graph of the chosen function with a movable point and its tangent line"></canvas>
+  <input type="range" id="xs" aria-label="Move the point along x">
+  <p id="readout" aria-live="polite"></p>
+  <p id="hint"></p>
+  <div class="snap" id="snap" aria-label="Jump to a critical point"></div>
+  <div id="cand" class="tw" hidden><table class="tbl"><thead><tr><th>Candidate</th><th>x</th><th>f(x)</th><th></th></tr></thead><tbody id="ctb"></tbody></table></div>
+  <p id="result" aria-live="polite"></p>
+  <div class="two">
+    <div class="panel"><b>Try this</b>
+      <ol style="margin:0;padding-left:20px">
+        <li>First function: move the point to $x=-1$ and $x=3$. What does the tangent look like?</li>
+        <li>Set $a=0$, $b=1$. Which critical points leave the list? What are the greatest and smallest values now?</li>
+        <li>Choose $x^3-3x$ on $[-3,3]$. Is the local maximum also the greatest value?</li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-top:0">The same model in Desmos</h3>
+      <p>Open our Desmos model and drag the slider $a$. To build it yourself, type these lines in the Desmos graphing calculator:</p>
+      <ol class="dz">
+        <li><code>f(x)=x^3-3x^2-9x+5</code><span>the function</span></li>
+        <li><code>y=f(x){-2&lt;=x&lt;=4}</code><span>the graph on $[-2,4]$</span></li>
+        <li><code>a=0</code><span>add a slider from −2 to 4</span></li>
+        <li><code>(a,f(a))</code><span>the moving point</span></li>
+        <li><code>y=f'(a)(x-a)+f(a)</code><span>the tangent line</span></li>
+        <li><code>(-2,f(-2)),(-1,f(-1)),(3,f(3)),(4,f(4))</code><span>endpoints and critical points</span></li>
+      </ol>
+      <a class="btn main" data-link="desmos" href="#">Open our Desmos model ↗</a>
+    </div>
+  </div>
+  <h3>Our Desmos model, live</h3>
+  <p>This is the real Desmos graph. Drag the slider $a$ on the left to move the point and its tangent.</p>
+  <div class="embed"><iframe src="https://www.desmos.com/calculator/odkep7oohf?embed" title="Desmos model of f(x) = x^3 - 3x^2 - 9x + 5 with a movable point and tangent" loading="lazy"></iframe></div>
+</section>
+
+<section data-p="practice" aria-labelledby="h5">
+  <p class="eyebrow">Page 5 · Practice</p>
+  <h2 id="h5">Practice problems</h2>
+  <p class="lead">Nine problems in three levels. Solve in your notebook, then open the answer.</p>
+  <div class="lvl" id="lvl"></div>
+  <div class="gen" aria-labelledby="hg">
+    <h3 id="hg">Endless practice: a new problem every click</h3>
+    <p id="gq"></p>
+    <form class="in2" id="gform">
+      <label>Greatest value <input id="gmax" inputmode="numeric" autocomplete="off"></label>
+      <label>Smallest value <input id="gmin" inputmode="numeric" autocomplete="off"></label>
+      <button class="btn main" type="submit">Check</button>
+      <button class="btn" type="button" id="gnew">New problem</button>
+    </form>
+    <p id="gfb" aria-live="polite"></p>
+    <details id="gsd"><summary>Show the solution</summary><div class="sol" id="gsol"></div></details>
+    <p class="cap" style="margin:0">Solved: <b id="gcount">0</b></p>
+  </div>
+</section>
+
+<section data-p="quiz" aria-labelledby="h6">
+  <p class="eyebrow">Page 6 · Check yourself</p>
+  <h2 id="h6">Quiz</h2>
+  <p>Choose one answer in each question, then press “Check answers”. After that, take the full online quiz: 10 questions, an explanation after each answer and your score at the end.</p>
+  <div class="row"><a class="btn" data-link="quiz" href="#">Take the online quiz (10 questions) ↗</a></div>
+  <form id="qform"></form>
+  <p id="score" aria-live="polite"></p>
+  <div class="row">
+    <button class="btn main" id="qcheck" type="submit" form="qform">Check answers</button>
+    <button class="btn" id="qreset" type="button">Try again</button>
+  </div>
+</section>
+
+<section data-p="videos" aria-labelledby="h7">
+  <p class="eyebrow">Page 7 · Watch, review and sources</p>
+  <h2 id="h7">Watch and remember</h2>
+  <div class="vids" id="vids"></div>
+  <div class="panel"><b>Remember</b>
+    <ul style="margin:0">
+      <li>Extrema can only occur at critical points ($f'(c)=0$ or $f'$ undefined) and at the endpoints of a segment.</li>
+      <li>$f'(c)=0$ is necessary, not sufficient: always test the point.</li>
+      <li>Sign of $f'$: $+\to-$ gives a maximum, $-\to+$ gives a minimum. Or: $f''(c)<0$ maximum, $f''(c)>0$ minimum.</li>
+      <li>On $[a,b]$: compute $f$ at the critical points inside and at $a$ and $b$, then compare.</li>
+    </ul>
+  </div>
+  <h3>Glossary: English · Қазақша · Русский</h3>
+  <div class="tw"><table class="tbl gl"><thead><tr><th>English</th><th>Қазақша</th><th>Русский</th></tr></thead><tbody id="gloss"></tbody></table></div>
+  <h3>References</h3>
+  <div class="refs">
+    <div><b>Mathematics</b>
+      <ul>
+        <li>Strang, G., Herman, E. (2016). <i>Calculus Volume 1</i>, 4.3 “Maxima and Minima”. OpenStax. <a href="https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima">openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima</a></li>
+        <li>Stewart, J. <i>Calculus: Early Transcendentals</i>, 4.1 “Maximum and Minimum Values”. Cengage.</li>
+      </ul>
+    </div>
+    <div><b>Interactive tools</b>
+      <ul>
+        <li>Desmos Graphing Calculator, <a href="https://www.desmos.com/calculator">desmos.com/calculator</a>. Our model: <a href="https://www.desmos.com/calculator/odkep7oohf">desmos.com/calculator/odkep7oohf</a></li>
+        <li>Online quiz: <a data-link="quiz" href="#">10-question extrema quiz</a></li>
+      </ul>
+    </div>
+    <div><b>AI tools used</b>
+      <ul id="ai"></ul>
+    </div>
+  </div>
+  <p class="cap" style="margin-top:18px">Prepared by Akshabay Madiyar, Mavlyan Abubakir and Amandykov Alibi. The story, examples and problems were written for this project; every answer was re-checked with a computer algebra system.</p>
+</section>
+
+</article>
+<div class="foot">
+  <button class="btn" id="prev" type="button">← Prev</button>
+  <div class="meter" id="meter" aria-label="Pages"></div>
+  <button class="btn main" id="next" type="button">Next →</button>
+</div>
+<p class="pos" id="pos"></p>
+</div>
+
+</div>
+
+<script>
+{
+/* ---------- Links: put the group's links here ---------- */
+const LINKS={
+  video:"https://youtu.be/j_ElEq2ZEoU",
+  quiz:"quiz.html",
+  desmos:"https://www.desmos.com/calculator/odkep7oohf",
+  short1:"",   /* AI short video 1 (TikTok / Reels / Shorts) */
+  short2:""    /* AI short video 2 */
+};
+const AI_TOOLS=[
+  ["ChatGPT (OpenAI)","checking the solutions of the examples step by step"],
+  ["Gemini (Google)","a second check of the solutions"],
+  ["Claude (Anthropic)","drafting the e-book pages and the online quiz; the group checked every answer"]
+];
+
+/* ---------- Pages and navigation ---------- */
+const PAGES=["theory","method","examples","model","practice","quiz","videos"];
+const $=id=>document.getElementById(id);
+const cover=$("cover"),book=$("book"),top_=$("top"),pageEl=$("page");
+$("meter").innerHTML=PAGES.map((p,i)=>`<button class="pg" type="button" data-go="${p}" aria-label="Page ${i+1}">${i+1}</button>`).join("");
+const NAMES=["Story and theory","Method","Examples","Interactive model","Practice","Quiz","Videos and sources"];
+$("toc").innerHTML=PAGES.map((p,i)=>`<li><a href="#${p}">${i+1}. ${NAMES[i]}</a></li>`).join("");
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem("ext-seen")||"[]"))}catch(e){}
+function cur(){const h=location.hash.slice(1);return PAGES.includes(h)?h:null}
+function show(){
+  const p=cur();
+  cover.hidden=!!p;book.hidden=!p;top_.hidden=!p;
+  if(!p){window.scrollTo(0,0);return}
+  const i=PAGES.indexOf(p);
+  document.querySelectorAll("[data-p]").forEach(s=>s.hidden=s.dataset.p!==p);
+  document.querySelectorAll(".pg").forEach(b=>b.dataset.go===p?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  seen.add(p);try{localStorage.setItem("ext-seen",JSON.stringify([...seen]))}catch(e){}
+  document.querySelectorAll(".pg").forEach(b=>b.classList.toggle("seen",seen.has(b.dataset.go)));
+  $("prev").disabled=i===0;$("next").disabled=i===PAGES.length-1;
+  $("pos").textContent="Page "+(i+1)+" of "+PAGES.length;
+  pageEl.classList.remove("turn");void pageEl.offsetWidth;pageEl.classList.add("turn");
+  window.scrollTo(0,0);
+  if(p==="theory")drawTheory();
+  if(p==="model")drawModel();
+}
+const go=d=>{const i=PAGES.indexOf(cur())+d;if(i>=0&&i<PAGES.length)location.hash=PAGES[i]};
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+$("openbook").onclick=()=>location.hash=PAGES[0];
+$("tocover").onclick=()=>{history.pushState(null,"",location.pathname+location.search);show()};
+$("meter").onclick=e=>{const b=e.target.closest("[data-go]");if(b)location.hash=b.dataset.go};
+addEventListener("hashchange",show);
+addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(!cur())return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+
+/* ---------- Links ---------- */
+document.querySelectorAll("[data-link]").forEach(a=>{const u=LINKS[a.dataset.link];if(u)a.href=u;else a.hidden=true});
+$("ai").innerHTML=AI_TOOLS.map(([n,w])=>`<li><b>${n}</b>: ${w}</li>`).join("");
+const wave='<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 34 C15 34 18 6 32 6 S50 38 66 38 S88 12 100 8" fill="none" stroke="#e8b48a" stroke-width="2"/></svg>';
+const VIDS=[
+  {k:"video",cls:"",t:"Full video lesson",d:"Theory and solved problems on extrema, 5–8 minutes. Our group's YouTube lesson.",b:"Watch on YouTube ↗"},
+  {k:"short1",cls:"short",t:"Short video 01",d:"AI-made short, 9:16 with subtitles: where extrema live.",b:"Open the short ↗"},
+  {k:"short2",cls:"short",t:"Short video 02",d:"AI-made short, 9:16 with subtitles: the fence problem in 60 seconds.",b:"Open the short ↗"}
+];
+const ytId=u=>{const m=(u||"").match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);return m?m[1]:""};
+$("vids").innerHTML=VIDS.map(v=>`<div class="v ${v.cls}"><div class="thumb">${ytId(LINKS[v.k])?`<iframe src="https://www.youtube-nocookie.com/embed/${ytId(LINKS[v.k])}" title="${v.t}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`:wave+'<span class="play"></span>'}</div><div class="in"><h3>${v.t}</h3><p>${v.d}</p>${LINKS[v.k]?`<a class="btn main" href="${LINKS[v.k]}">${v.b}</a>`:'<span class="soon">Link will be added by the group</span>'}</div></div>`).join("");
+
+/* ---------- Dido slider ---------- */
+const dx=$("dx");
+function dido(){
+  const x=+dx.value,w=(40-2*x)*6,h=x*6,L=160-w/2,T=180-h,A=x*(40-2*x);
+  $("dr").setAttribute("x",L);$("dr").setAttribute("y",T);$("dr").setAttribute("width",w);$("dr").setAttribute("height",h);
+  $("dp").setAttribute("d",`M${L} 180 V${T} H${L+w} V180`);
+  const t=$("dtop");t.setAttribute("x",160);t.setAttribute("y",Math.max(T-8,14));t.textContent=fmt(40-2*x)+" m";
+  const sd=$("dside");sd.setAttribute("x",Math.max(L-6,40));sd.setAttribute("y",180-h/2+5);sd.textContent=h>14?fmt(x)+" m":"";
+  $("dxv").textContent=fmt(x);$("darea").textContent=fmt(A);$("dbar").style.width=(A/200*100)+"%";
+  $("dbest").textContent=A===200?"  ← the largest possible area!":"";
+}
+dx.oninput=dido;
+
+/* ---------- Endless practice ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let G=null,gn=0;
+function poly(c){ /* c = [x^3, x^2, x, 1] */
+  const pw=["x^3","x^2","x",""];let out="";
+  c.forEach((k,i)=>{if(!k)return;const sg=k<0?"-":"+",ab=Math.abs(k),t=(ab===1&&i<3?"":ab)+pw[i];out+=out?` ${sg} ${t}`:(k<0?"-":"")+t});
+  return out||"0";
+}
+function newProblem(){
+  let m,n;do{m=ri(-3,3);n=ri(-3,3)}while(m>=n||(m+n)%2);
+  const B=-3*(m+n)/2,C=3*m*n,r=ri(-6,6),f=x=>x**3+B*x*x+C*x+r;
+  const a=ri(m-2,m+1);let b=ri(Math.max(a+2,n-1),n+2);
+  const xs=[a,...[m,n].filter(c=>c>a&&c<b),b],vals=xs.map(f),crit=[m,n];
+  G={a,b,m,n,B,C,r,xs,vals,mx:Math.max(...vals),mn:Math.min(...vals),txt:poly([1,B,C,r])};
+  $("gq").innerHTML=`Find the greatest and smallest values of $f(x)=${G.txt}$ on $[${a},${b}]$.`;
+  $("gfb").textContent="";$("gmax").value="";$("gmin").value="";$("gsd").open=false;
+  const fac=c=>c===0?"x":`(x${c<0?"+"+(-c):"-"+c})`;
+  const fct=m===0?"3x"+fac(n):n===0?"3x"+fac(m):"3"+fac(m)+fac(n);
+  const outside=crit.filter(c=>c<a||c>b),ends=crit.filter(c=>c===a||c===b);
+  $("gsol").innerHTML=`<p>$f'(x)=${poly([0,3,2*B,C])}=${fct}$, so the critical points are $x=${m}$ and $x=${n}$.</p>`+
+   (outside.length?`<p>$x=${outside.join("$ and $x=")}$ lies outside $[${a},${b}]$, so we drop it.</p>`:"")+
+   (ends.length?`<p>$x=${ends.join("$ and $x=")}$ is an endpoint, so it is already in the list.</p>`:"")+
+   `<p>Values: ${xs.map((x,i)=>`$f(${x})=${vals[i]}$`).join(", ")}.</p><p style="margin:0"><b>Answer:</b> greatest value $${G.mx}$, smallest value $${G.mn}$.</p>`;
+  rm($("gq"));rm($("gsol"));
+}
+$("gform").onsubmit=e=>{e.preventDefault();if(!G)return;
+  const M=parseFloat($("gmax").value.replace("−","-")),N=parseFloat($("gmin").value.replace("−","-"));
+  if(isNaN(M)||isNaN(N)){$("gfb").innerHTML='<span class="r">Type both numbers.</span>';return}
+  const ok=M===G.mx&&N===G.mn;
+  if(ok){gn++;$("gcount").textContent=gn}
+  $("gfb").innerHTML=ok?'<span class="g">Correct! Press “New problem” for the next one.</span>':'<span class="r">'+(M===G.mx?"The greatest value is right, check the smallest.":N===G.mn?"The smallest value is right, check the greatest.":"Not yet. Did you check both endpoints?")+'</span>';
+};
+$("gnew").onclick=newProblem;
+
+/* ---------- Glossary ---------- */
+const GL=[["extremum (extrema)","экстремум","экстремум"],["local maximum","локальді максимум","локальный максимум"],["local minimum","локальді минимум","локальный минимум"],["greatest value","ең үлкен мән","наибольшее значение"],["smallest value","ең кіші мән","наименьшее значение"],["derivative","туынды","производная"],["critical point","кризистік нүкте","критическая точка"],["segment [a, b]","кесінді","отрезок"],["endpoint","кесіндінің ұшы","конец отрезка"],["tangent line","жанама","касательная"],["increasing / decreasing","өспелі / кемімелі","возрастающая / убывающая"]];
+$("gloss").innerHTML=GL.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+
+/* ---------- Tabs ---------- */
+const tabs=[$("tab1"),$("tab2")],panels=[$("tp1"),$("tp2")];
+tabs.forEach((t,i)=>t.onclick=()=>{tabs.forEach((x,k)=>x.setAttribute("aria-selected",k===i));panels.forEach((p,k)=>p.hidden=k!==i)});
+
+/* ---------- Practice (answers checked) ---------- */
+const LV=[
+  {n:"Level A",h:"Warm up",items:[
+    [String.raw`Find the critical point of $f(x)=x^2-8x+7$ and the smallest value of $f$.`,String.raw`$f'(x)=2x-8=0\Rightarrow x=4$. Smallest value $f(4)=16-32+7=-9$.`],
+    [String.raw`Find the local extrema of $f(x)=x^3-3x^2$.`,String.raw`$f'(x)=3x(x-2)$, so $x=0$ and $x=2$. $f''(x)=6x-6$: $f''(0)=-6<0$, local max $f(0)=0$; $f''(2)=6>0$, local min $f(2)=-4$.`],
+    [String.raw`Find the greatest and smallest values of $f(x)=x^2-4x$ on $[0,5]$.`,String.raw`$x=2$ is critical. $f(0)=0$, $f(2)=-4$, $f(5)=5$. Greatest $5$ at $x=5$, smallest $-4$ at $x=2$.`]]},
+  {n:"Level B",h:"Standard",items:[
+    [String.raw`Find the greatest and smallest values of $f(x)=2x^3-3x^2-12x+1$ on $[-2,3]$.`,String.raw`$f'(x)=6(x-2)(x+1)$. $f(-2)=-3$, $f(-1)=8$, $f(2)=-19$, $f(3)=-8$. Greatest $8$ at $x=-1$, smallest $-19$ at $x=2$.`],
+    [String.raw`Find the local extrema of $f(x)=x^4-8x^2+3$.`,String.raw`$f'(x)=4x(x-2)(x+2)$. Sign of $f'$: $-,+,-,+$. Local max $f(0)=3$; local min $f(-2)=f(2)=-13$.`],
+    [String.raw`Find the greatest and smallest values of $f(x)=x+\dfrac{9}{x}$ on $[1,9]$.`,String.raw`$f'(x)=1-\dfrac{9}{x^2}=0\Rightarrow x=3$ (we drop $x=-3$). $f(1)=10$, $f(3)=6$, $f(9)=10$. Greatest $10$ at $x=1$ and $x=9$, smallest $6$ at $x=3$.`]]},
+  {n:"Level C",h:"Challenge",items:[
+    [String.raw`For which $a$ does $f(x)=x^3-3ax$ have an extremum at $x=2$? Is it a maximum or a minimum?`,String.raw`$f'(2)=12-3a=0\Rightarrow a=4$. $f''(2)=6\cdot2=12>0$, so it is a local minimum, $f(2)=8-24=-16$.`],
+    [String.raw`From a square sheet $12\times12$ cm we cut equal squares of side $x$ at the corners and fold an open box. Find $x$ for the largest volume.`,String.raw`$V(x)=x(12-2x)^2$, $x\in(0,6)$. $V'(x)=12(x-2)(x-6)=0\Rightarrow x=2$. $V(2)=2\cdot8^2=128$ cm³ is the greatest volume.`],
+    [String.raw`The smallest value of $f(x)=x^3-3x^2+k$ on $[-1,3]$ is $-1$. Find $k$.`,String.raw`Critical points $x=0$, $x=2$. Values: $f(-1)=k-4$, $f(0)=k$, $f(2)=k-4$, $f(3)=k$. Smallest is $k-4=-1$, so $k=3$.`]]}
+];
+$("lvl").innerHTML=LV.map(l=>`<div class="lv"><span class="pill">${l.n}</span><h3>${l.h}</h3><ol>${l.items.map(([q,a])=>`<li>${q}<details><summary>Answer</summary><div class="sol">${a}</div></details></li>`).join("")}</ol></div>`).join("");
+
+/* ---------- Quiz ---------- */
+const QZ=[
+  {q:String.raw`If $f'(c)=0$, then $f$ must have a local maximum or minimum at $c$.`,o:["True","False"],a:1,w:String.raw`False: for $f(x)=x^3$, $f'(0)=0$ but there is no extremum.`},
+  {q:String.raw`The critical point of $f(x)=x^2-6x+5$ is`,o:["$x=3$","$x=-3$","$x=5$","$x=6$"],a:0,w:String.raw`$f'(x)=2x-6=0$ gives $x=3$.`},
+  {q:String.raw`The greatest value of $f(x)=x^2$ on $[-3,2]$ is`,o:["$0$","$4$","$9$","$-3$"],a:2,w:String.raw`$f(0)=0$, $f(-3)=9$, $f(2)=4$: greatest is $9$, at the endpoint $x=-3$.`},
+  {q:String.raw`The smallest value of $f(x)=-x^2+4x$ on $[0,3]$ is`,o:["$0$","$3$","$4$","$2$"],a:0,w:String.raw`$f(0)=0$, $f(2)=4$, $f(3)=3$: smallest is $0$.`},
+  {q:String.raw`The sign of $f'$ changes from $-$ to $+$ at $x=c$. Then $c$ is`,o:["a local maximum","a local minimum","not an extremum","an endpoint"],a:1,w:"Down, then up: the bottom of a valley."},
+  {q:String.raw`To find the greatest value of $f$ on $[a,b]$ we compare the values of $f$ at`,o:["the critical points only","the endpoints only","the critical points inside $[a,b]$ and the endpoints","all points where $f=0$"],a:2,w:"Both kinds of candidates are needed: the answer can be at an end of the segment."}
+];
+const form=$("qform");
+function buildQuiz(){
+  form.innerHTML=QZ.map((x,i)=>`<div class="q" id="q${i}"><fieldset><legend>${i+1}. ${x.q}</legend>${x.o.map((o,k)=>`<label><input type="radio" name="q${i}" id="q${i}o${k}" value="${k}"> <span>${o}</span></label>`).join("")}</fieldset><p class="fb" id="fb${i}" hidden></p></div>`).join("");
+  $("score").textContent="";rm(form);
+}
+form.onsubmit=e=>{
+  e.preventDefault();let s=0;
+  QZ.forEach((x,i)=>{
+    const sel=form.querySelector(`input[name=q${i}]:checked`),box=$("q"+i),fb=$("fb"+i);
+    const ok=sel&&+sel.value===x.a;if(ok)s++;
+    box.classList.toggle("ok",!!ok);box.classList.toggle("no",!ok);
+    fb.hidden=false;fb.innerHTML=(ok?'<span class="g">Correct.</span> ':sel?'<span class="r">Not quite.</span> ':'<span class="r">No answer.</span> ')+x.w;rm(fb);
+  });
+  $("score").textContent="Your score: "+s+" / "+QZ.length+(s===QZ.length?" — excellent!":s>=4?" — good work.":" — read pages 1–3 again and retry.");
+};
+$("qreset").onclick=buildQuiz;
+
+/* ---------- Math ---------- */
+function rm(el){if(window.renderMathInElement)renderMathInElement(el||document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}
+
+/* ---------- Graphs ---------- */
+const FUNCS={
+  cubic:{label:"f(x) = x³ − 3x² − 9x + 5",f:x=>x**3-3*x*x-9*x+5,d:x=>3*x*x-6*x-9,crit:[-1,3],vx:[-3,5],vy:[-30,20],a:-2,b:4},
+  quartic:{label:"f(x) = x⁴ − 8x² + 3",f:x=>x**4-8*x*x+3,d:x=>4*x**3-16*x,crit:[-2,0,2],vx:[-3.2,3.2],vy:[-20,30],a:-3,b:3},
+  cubic2:{label:"f(x) = 2x³ − 9x² + 12x",f:x=>2*x**3-9*x*x+12*x,d:x=>6*x*x-18*x+12,crit:[1,2],vx:[-0.5,3.6],vy:[-12,22],a:0,b:3},
+  odd:{label:"f(x) = x³ − 3x",f:x=>x**3-3*x,d:x=>3*x*x-3,crit:[-1,1],vx:[-3.2,3.2],vy:[-22,22],a:-3,b:3}
+};
+const EPS=1e-9;
+const fmt=n=>{const r=Math.round(n*10000)/10000;return String(Object.is(r,-0)?0:r).replace("-","−")};
+const cands=(F,a,b)=>{const xs=[a,...F.crit.filter(c=>c>a+EPS&&c<b-EPS),b];return xs.map((x,i)=>({x,y:F.f(x),kind:(i===0||i===xs.length-1)?"Endpoint":"Critical point"}))};
+const extremes=l=>{const ys=l.map(p=>p.y),mx=Math.max(...ys),mn=Math.min(...ys);return{mx,mn,maxAt:l.filter(p=>Math.abs(p.y-mx)<EPS),minAt:l.filter(p=>Math.abs(p.y-mn)<EPS)}};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const nice=r=>{const p=10**Math.floor(Math.log10(r)),f=r/p;return(f<1.5?1:f<3.5?2:f<7.5?5:10)*p};
+function plot(cv,st){
+  const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+  const dpr=window.devicePixelRatio||1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  const c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);
+  const F=st.F,[x0,x1]=F.vx,[y0,y1]=F.vy,m={l:38,r:14,t:16,b:26};
+  const X=x=>m.l+(x-x0)/(x1-x0)*(W-m.l-m.r),Y=y=>H-m.b-(y-y0)/(y1-y0)*(H-m.t-m.b);
+  const ink=css("--ink"),muted=css("--muted"),line=css("--line"),acc=css("--teal"),good=css("--good"),bad=css("--bad"),bg=css("--paper");
+  c.clearRect(0,0,W,H);c.font="12px Inter,system-ui,sans-serif";c.fillStyle=muted;c.strokeStyle=line;c.lineWidth=1;
+  const sx=nice((x1-x0)/7),sy=nice((y1-y0)/6);
+  c.textAlign="center";c.textBaseline="top";
+  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),m.t);c.lineTo(X(x),H-m.b);c.stroke();c.fillText(fmt(x),X(x),H-m.b+6)}
+  c.textAlign="right";c.textBaseline="middle";
+  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy){c.beginPath();c.moveTo(m.l,Y(y));c.lineTo(W-m.r,Y(y));c.stroke();c.fillText(fmt(y),m.l-6,Y(y))}
+  c.strokeStyle=muted;c.lineWidth=1.2;
+  c.beginPath();c.moveTo(m.l,Y(0));c.lineTo(W-m.r,Y(0));c.stroke();c.beginPath();c.moveTo(X(0),m.t);c.lineTo(X(0),H-m.b);c.stroke();
+  c.save();c.beginPath();c.rect(m.l,m.t,W-m.l-m.r,H-m.t-m.b);c.clip();
+  c.fillStyle=acc;c.globalAlpha=.08;c.fillRect(X(st.a),m.t,X(st.b)-X(st.a),H-m.t-m.b);c.globalAlpha=1;
+  c.setLineDash([4,4]);c.strokeStyle=acc;c.lineWidth=1;[st.a,st.b].forEach(v=>{c.beginPath();c.moveTo(X(v),m.t);c.lineTo(X(v),H-m.b);c.stroke()});c.setLineDash([]);
+  const N=500,path=(lo,hi)=>{c.beginPath();for(let i=0;i<=N;i++){const x=lo+(hi-lo)*i/N,y=F.f(x);i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))}c.stroke()};
+  c.strokeStyle=muted;c.globalAlpha=.5;c.lineWidth=1.5;path(x0,x1);c.globalAlpha=1;
+  c.strokeStyle=acc;c.lineWidth=2.8;path(st.a,st.b);
+  if(st.x!=null){const y=F.f(st.x),s=F.d(st.x),h=(x1-x0)*.12;c.strokeStyle=ink;c.lineWidth=1.5;c.beginPath();c.moveTo(X(st.x-h),Y(y-s*h));c.lineTo(X(st.x+h),Y(y+s*h));c.stroke()}
+  c.restore();
+  const list=cands(F,st.a,st.b),ex=extremes(list);
+  if(st.show)list.forEach(p=>{
+    const isMax=st.reveal&&Math.abs(p.y-ex.mx)<EPS,isMin=st.reveal&&Math.abs(p.y-ex.mn)<EPS,col=isMax?good:isMin?bad:muted;
+    c.beginPath();c.arc(X(p.x),Y(p.y),6.5,0,7);c.fillStyle=(isMax||isMin)?col:bg;c.fill();c.lineWidth=2;c.strokeStyle=col;c.stroke();
+    c.font="600 12px Inter,system-ui,sans-serif";c.fillStyle=(isMax||isMin)?col:ink;
+    let t=fmt(p.y);if(isMax)t="greatest "+t;if(isMin)t="smallest "+t;
+    if(p.kind==="Endpoint"&&!isMax&&!isMin){const left=Math.abs(p.x-st.a)<EPS;c.textAlign=left?"left":"right";c.textBaseline="middle";c.fillText(t,X(p.x)+(left?11:-11),Y(p.y))}
+    else{c.textAlign="center";c.textBaseline=isMin?"top":"bottom";c.fillText(t,Math.min(Math.max(X(p.x),m.l+40),W-m.r-40),Y(p.y)+(isMin?11:-11))}
+  });
+  if(st.x!=null){const y=F.f(st.x);c.beginPath();c.arc(X(st.x),Y(y),6,0,7);c.fillStyle=css("--coral");c.fill();c.lineWidth=2;c.strokeStyle=bg;c.stroke()}
+}
+const figT=$("fig-theory");
+function drawTheory(){plot(figT,{F:FUNCS.cubic,a:-2,b:4,x:null,show:true,reveal:true})}
+
+const cv=$("fig-model"),fsel=$("fsel"),ia=$("ia"),ib=$("ib"),xs=$("xs"),cshow=$("cshow"),breveal=$("breveal");
+const S={key:"cubic",a:-2,b:4,x:-2,show:false,reveal:false};
+fsel.innerHTML=Object.entries(FUNCS).map(([k,F])=>`<option value="${k}">${F.label}</option>`).join("");
+function setAB(a,b){
+  const F=FUNCS[S.key];
+  if(!(a<b)){$("err").textContent="Choose a smaller than b.";return false}
+  if(a<F.vx[0]||b>F.vx[1]){$("err").textContent="Keep a and b between "+fmt(F.vx[0])+" and "+fmt(F.vx[1])+".";return false}
+  $("err").textContent="";S.a=a;S.b=b;S.x=Math.min(Math.max(S.x,a),b);return true;
+}
+function refresh(){
+  const F=FUNCS[S.key];
+  xs.min=S.a;xs.max=S.b;xs.step=.01;xs.value=S.x;
+  const y=F.f(S.x),d=F.d(S.x);
+  $("readout").textContent="x = "+fmt(S.x)+"    f(x) = "+fmt(y)+"    f′(x) = "+fmt(d);
+  $("hint").textContent=Math.abs(d)<.08?"The tangent is flat: this is (almost) a critical point.":d>0?"f′ > 0: the graph is rising here.":"f′ < 0: the graph is falling here.";
+  $("snap").innerHTML=F.crit.filter(c=>c>=S.a-EPS&&c<=S.b+EPS).map(c=>`<button class="btn" type="button" data-x="${c}">Go to x = ${fmt(c)}</button>`).join("");
+  const list=cands(F,S.a,S.b),ex=extremes(list);
+  $("cand").hidden=!S.show;
+  $("ctb").innerHTML=list.map(p=>{let t="";if(S.reveal){if(Math.abs(p.y-ex.mx)<EPS)t='<span class="g">greatest</span>';if(Math.abs(p.y-ex.mn)<EPS)t+=(t?" ":"")+'<span class="r">smallest</span>'}return`<tr><td>${p.kind}</td><td>${fmt(p.x)}</td><td>${fmt(p.y)}</td><td>${t}</td></tr>`}).join("");
+  $("result").textContent=S.reveal?"Greatest value: "+fmt(ex.mx)+" at x = "+ex.maxAt.map(p=>fmt(p.x)).join(" and ")+".  Smallest value: "+fmt(ex.mn)+" at x = "+ex.minAt.map(p=>fmt(p.x)).join(" and ")+".":"";
+  breveal.textContent=S.reveal?"Hide the answer":"Reveal greatest and smallest";
+  plot(cv,{F,a:S.a,b:S.b,x:S.x,show:S.show,reveal:S.reveal});
+}
+function drawModel(){fsel.value=S.key;ia.value=S.a;ib.value=S.b;cshow.checked=S.show;refresh()}
+$("snap").onclick=e=>{const b=e.target.closest("[data-x]");if(b){S.x=+b.dataset.x;refresh()}};
+fsel.onchange=()=>{const F=FUNCS[fsel.value];S.key=fsel.value;S.a=F.a;S.b=F.b;S.x=F.a;S.reveal=false;$("err").textContent="";ia.value=S.a;ib.value=S.b;refresh()};
+ia.oninput=ib.oninput=()=>{const a=parseFloat(ia.value),b=parseFloat(ib.value);if(isNaN(a)||isNaN(b))return;if(setAB(a,b))S.reveal=false;refresh()};
+xs.oninput=()=>{S.x=parseFloat(xs.value);refresh()};
+cshow.onchange=()=>{S.show=cshow.checked;refresh()};
+breveal.onclick=()=>{S.reveal=!S.reveal;if(S.reveal){S.show=true;cshow.checked=true}refresh()};
+
+/* ---------- Cover animation: a point walks along the curve ---------- */
+const walker=$("walker"),cpath=document.querySelector(".book path");
+if(cpath&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const L=cpath.getTotalLength();let t0=null;
+  const step=ts=>{if(t0===null)t0=ts;const u=((ts-t0)/6000)%1,pt=cpath.getPointAtLength(L*(u<.5?u*2:2-u*2));walker.setAttribute("cx",pt.x);walker.setAttribute("cy",pt.y);requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}else if(cpath){const pt=cpath.getPointAtLength(0);walker.setAttribute("cx",pt.x);walker.setAttribute("cy",pt.y)}
+
+/* ---------- Start ---------- */
+buildQuiz();dido();
+function boot(){rm(document.body);newProblem();show()}
+if(document.readyState==="complete")boot();else addEventListener("load",boot);
+const redraw=()=>{const p=cur();if(p==="theory")drawTheory();if(p==="model")refresh()};
+addEventListener("resize",redraw);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+}
+</script>
+</body>
+</html>
