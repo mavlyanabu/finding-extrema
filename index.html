@@ -62,6 +62,8 @@ b{font-weight:600}
 .gl td:first-child{font-weight:600}
 .embed{margin:18px 0 0}.embed iframe{display:block;width:100%;height:460px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v.short .thumb:has(iframe){aspect-ratio:auto;height:560px;background:#fff}
+@media (max-width:760px){.v.short .thumb:has(iframe){height:620px}}
 /* pages */
 .page{background:var(--paper);border-radius:4px 16px 16px 4px;box-shadow:3px 4px 0 var(--edge1),7px 8px 0 var(--edge2),0 18px 44px rgba(20,40,40,.16);padding:clamp(22px,5vw,56px) clamp(18px,5vw,60px);transform-origin:left center}
 .page.turn{animation:turn .45s ease-out}
@@ -472,8 +474,8 @@ const LINKS={
   video:"https://youtu.be/j_ElEq2ZEoU",
   quiz:"quiz.html",
   desmos:"https://www.desmos.com/calculator/odkep7oohf",
-  short1:"",   /* AI short video 1 (TikTok / Reels / Shorts) */
-  short2:""    /* AI short video 2 */
+  short1:"https://www.instagram.com/reel/DhK0u3ioqC3/",   /* AI short video 1 (TikTok / Reels / Shorts) */
+  short2:"https://www.instagram.com/reel/DhK0wV0oQVA/"    /* AI short video 2 */
 };
 const AI_TOOLS=[
   ["ChatGPT (OpenAI)","checking the solutions of the examples step by step"],
@@ -520,11 +522,12 @@ $("ai").innerHTML=AI_TOOLS.map(([n,w])=>`<li><b>${n}</b>: ${w}</li>`).join("");
 const wave='<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 34 C15 34 18 6 32 6 S50 38 66 38 S88 12 100 8" fill="none" stroke="#e8b48a" stroke-width="2"/></svg>';
 const VIDS=[
   {k:"video",cls:"",t:"Full video lesson",d:"Theory and solved problems on extrema, 5–8 minutes. Our group's YouTube lesson.",b:"Watch on YouTube ↗"},
-  {k:"short1",cls:"short",t:"Short video 01",d:"AI-made short, 9:16 with subtitles: where extrema live.",b:"Open the short ↗"},
-  {k:"short2",cls:"short",t:"Short video 02",d:"AI-made short, 9:16 with subtitles: the fence problem in 60 seconds.",b:"Open the short ↗"}
+  {k:"short1",cls:"short",t:"Short video 01",d:"AI-made short video, 9:16 with subtitles. Instagram Reels.",b:"Watch on Instagram ↗"},
+  {k:"short2",cls:"short",t:"Short video 02",d:"AI-made short video, 9:16 with subtitles. Instagram Reels.",b:"Watch on Instagram ↗"}
 ];
+const igId=u=>{const m=(u||"").match(/instagram\.com\/(?:reel|p)\/([\w-]+)/);return m?m[1]:""};
 const ytId=u=>{const m=(u||"").match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);return m?m[1]:""};
-$("vids").innerHTML=VIDS.map(v=>`<div class="v ${v.cls}"><div class="thumb">${ytId(LINKS[v.k])?`<iframe src="https://www.youtube-nocookie.com/embed/${ytId(LINKS[v.k])}" title="${v.t}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`:wave+'<span class="play"></span>'}</div><div class="in"><h3>${v.t}</h3><p>${v.d}</p>${LINKS[v.k]?`<a class="btn main" href="${LINKS[v.k]}">${v.b}</a>`:'<span class="soon">Link will be added by the group</span>'}</div></div>`).join("");
+$("vids").innerHTML=VIDS.map(v=>`<div class="v ${v.cls}"><div class="thumb">${ytId(LINKS[v.k])?`<iframe src="https://www.youtube-nocookie.com/embed/${ytId(LINKS[v.k])}" title="${v.t}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`:igId(LINKS[v.k])?`<iframe src="https://www.instagram.com/reel/${igId(LINKS[v.k])}/embed" title="${v.t}" allow="encrypted-media; fullscreen" allowfullscreen loading="lazy" scrolling="no"></iframe>`:wave+'<span class="play"></span>'}</div><div class="in"><h3>${v.t}</h3><p>${v.d}</p>${LINKS[v.k]?`<a class="btn main" href="${LINKS[v.k]}">${v.b}</a>`:'<span class="soon">Link will be added by the group</span>'}</div></div>`).join("");
 
 /* ---------- Dido slider ---------- */
 const dx=$("dx");
