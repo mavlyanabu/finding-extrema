@@ -40,13 +40,15 @@ b{font-weight:600}
 .book .sub{font-size:16px;opacity:.9;max-width:26ch}
 .book svg{width:100%;height:auto;margin:auto 0 10px}
 .book .by{font-size:13px;opacity:.85;line-height:1.45}
-.book{animation:float 4.5s ease-in-out infinite;margin-inline:auto}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-18px) rotate(.6deg)}}
+.lev{width:min(420px,100%);margin-inline:auto;perspective:1100px;animation:float 4.5s ease-in-out infinite}
+.book{animation:sway 9s ease-in-out infinite;will-change:transform}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes sway{0%,100%{transform:rotateY(-18deg) rotateX(3deg)}50%{transform:rotateY(18deg) rotateX(-3deg)}}
 .ground{width:min(340px,80%);height:26px;margin:14px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(10,40,40,.32),rgba(10,40,40,0));animation:ground 4.5s ease-in-out infinite}
 @keyframes ground{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.78);opacity:.55}}
 .credit{font-size:12.5px!important;color:var(--muted);margin-top:16px!important;letter-spacing:.01em}
 .credit b{color:var(--ink);font-weight:600}
-@media (prefers-reduced-motion:reduce){.book,.ground{animation:none}}
+@media (prefers-reduced-motion:reduce){.lev,.book,.ground{animation:none}}
 .open{margin-top:18px;text-align:center}
 .open p{color:var(--muted);font-size:14px;margin:10px 0 0}
 .toc{list-style:none;padding:0;margin:18px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
@@ -177,7 +179,7 @@ ol.dz li>span{color:var(--muted);font-size:14px;display:block}
 <!-- COVER -->
 <section id="cover" aria-label="Book cover">
   <div>
-    <div class="book">
+    <div class="lev"><div class="book">
       <small>Mathematics · Grade 11 · Interactive mini e-book</small>
       <h1>Finding extrema</h1>
       <p class="sub">The greatest and smallest values of a function</p>
@@ -191,7 +193,7 @@ ol.dz li>span{color:var(--muted);font-size:14px;display:block}
         <circle id="walker" r="5" fill="#d9573b"/>
       </svg>
       <p class="by">Akshabay Madiyar · Mavlyan Abubakir · Amandykov Alibi</p>
-    </div>
+    </div></div>
     <div class="ground" aria-hidden="true"></div>
     <div class="open">
       <button class="btn main" id="openbook" type="button">Open the book →</button>
