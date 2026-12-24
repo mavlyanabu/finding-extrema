@@ -40,7 +40,14 @@ b{font-weight:600}
 .book .sub{font-size:16px;opacity:.9;max-width:26ch}
 .book svg{width:100%;height:auto;margin:auto 0 10px}
 .book .by{font-size:13px;opacity:.85;line-height:1.45}
-.open{margin-top:26px;text-align:center}
+.book{animation:float 4.5s ease-in-out infinite;margin-inline:auto}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-18px) rotate(.6deg)}}
+.ground{width:min(340px,80%);height:26px;margin:14px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(10,40,40,.32),rgba(10,40,40,0));animation:ground 4.5s ease-in-out infinite}
+@keyframes ground{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.78);opacity:.55}}
+.credit{font-size:12.5px!important;color:var(--muted);margin-top:16px!important;letter-spacing:.01em}
+.credit b{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){.book,.ground{animation:none}}
+.open{margin-top:18px;text-align:center}
 .open p{color:var(--muted);font-size:14px;margin:10px 0 0}
 .toc{list-style:none;padding:0;margin:18px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
 .toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:14px;border:1px solid var(--line)}
@@ -185,10 +192,12 @@ ol.dz li>span{color:var(--muted);font-size:14px;display:block}
       </svg>
       <p class="by">Akshabay Madiyar · Mavlyan Abubakir · Amandykov Alibi</p>
     </div>
+    <div class="ground" aria-hidden="true"></div>
     <div class="open">
       <button class="btn main" id="openbook" type="button">Open the book →</button>
       <p>7 interactive pages. Jump straight to a page:</p>
       <ol class="toc" id="toc"></ol>
+      <p class="credit">Created by <b>Mavlyan Abubakir</b> (e-book) · <b>Amandykov Alibi</b> (video lesson) · <b>Akshabay Madiyar</b> (short videos)</p>
     </div>
   </div>
 </section>
